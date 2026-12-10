@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared and perturbation-specific responses</title>
+<style>
+  :root { color-scheme: light; --background: #fff; --ink: #333; --rule: #d0d5d9; --accent: #0072b2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.5 Helvetica, Arial, sans-serif; }
+  main { max-width: 688px; padding: 24px; margin: 0 auto; }
+  h1 { font-size: 25px; line-height: 1.2; margin: 0 0 12px; }
+  p { margin: 12px 0; }
+  .intro, .caption { font-size: 14px; }
+  #theme { float: right; margin: 0 0 12px 16px; }
+  figure { clear: both; margin: 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; font-family: Helvetica, Arial, sans-serif; }
+  #explanation { min-height: 72px; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 13px; margin: 0 0 16px; }
+  .key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .diamond { border-radius: 0; transform: rotate(45deg); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { border: 1px solid var(--rule); border-radius: 6px; padding: 9px 12px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  button:hover, button[aria-pressed="true"] { border-color: var(--accent); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  #play { background: var(--accent); color: var(--background); min-width: 75px; font-weight: 600; }
+  label { display: block; font-size: 14px; margin: 14px 0 4px; }
+  input { width: 100%; accent-color: var(--accent); }
+  a { color: var(--accent); }
+  .caption { border-top: 1px solid var(--rule); padding-top: 14px; }
+  @media (max-width: 480px) { main { padding: 16px; } h1 { font-size: 22px; } #explanation { min-height: 108px; } }
+</style>
+<main>
+  <button id="theme" aria-label="Switch color theme">Dark theme</button>
+  <h1>Shared and perturbation-specific responses</h1>
+  <p class="intro">Change the reference used to describe each response. The cells and population means stay in the same positions.</p>
+  <figure>
+    <svg id="plot" viewBox="0 0 640 450" role="img" aria-labelledby="plot-title plot-description">
+      <title id="plot-title">Three fixed perturbation responses and a changing reference</title>
+      <desc id="plot-description">Grey points represent control cells. Blue, green and orange points represent responses to perturbations A, B and C. A diamond marks the mean across perturbations. Arrows start at the selected reference.</desc>
+    </svg>
+    <div class="legend">
+      <span><i class="key" data-color="population_a"></i>A</span>
+      <span><i class="key" data-color="population_b"></i>B</span>
+      <span><i class="key" data-color="population_c"></i>C</span>
+      <span><i class="key diamond" data-color="ink"></i>Mean across perturbations</span>
+    </div>
+    <figcaption id="explanation" aria-live="polite"></figcaption>
+  </figure>
+  <div class="controls">
+    <button id="play">Play</button>
+    <button id="control" aria-pressed="true">Control mean</button>
+    <button id="perturbed" aria-pressed="false">Mean across perturbations</button>
+  </div>
+  <label for="position">Reference position</label>
+  <input id="position" type="range" min="0" max="100" step="1" value="0" aria-valuetext="Control mean">
+  <p class="caption">Synthetic cells in schematic expression coordinates. The control mean is the mean expression profile of control cells; the diamond averages the three perturbed-population means. A benchmark's mean baseline must be estimated from training data. Only the reference changes; the cells stay fixed.</p>
+  <p class="caption">Inspired by the distinction between shared and perturbation-specific shifts in <a href="https://doi.org/10.1038/s41587-025-02777-8">Systema, Figures 3–4</a>. This example illustrates one source of strong baseline performance; it does not establish a limit for graph models.</p>
+  <noscript><p>JavaScript is needed for the controls. The <a href="shared_response.png">static two-panel figure</a> shows both reference choices.</p></noscript>
+<p><a href="../">All interactive companions</a></p></main>
+<script id="illustration-data" type="application/json">{"clouds":[[[-0.03889425108646342,-0.007848767616445047],[-0.08332274577410599,-0.1678640782249763],[0.06253086634011584,-0.015026324618335756],[0.005404502961248675,-0.06781282472586724],[0.16692220889825654,0.12623183671622418],[0.21367021347572235,0.11519506993489076],[0.01182439943815354,-0.035153134763479844],[-0.33344134432347294,0.10691109574027967],[0.19482563366965375,0.013458342225355597],[-0.07522737228290641,0.11174875141143223],[-0.08834524202050545,0.13318214043135307],[-0.19307459980098945,0.07107528558112558],[-0.04468173610270876,0.03884713577013522],[-0.08108016793444517,0.0470960290757904],[0.1972355950231484,0.10913619672783999],[-0.08386241569969881,0.06408680434123475],[-0.03456132649549143,-0.09065616289692094],[0.027442002508259625,-0.04169215860129127],[-0.08083333953517863,-0.05744641372488592],[0.2059305740253528,-0.09735769143696478],[0.06687641870613881,-0.03225021651102271],[0.09153000226391046,-0.18416507485065883],[-0.12345801634937989,-0.10075016328014835],[0.016590140095385543,-0.038945676704664374]],[[3.2809430651819635,1.1923311284448945],[3.2755345349008906,1.1462512121638075],[3.3910842187331336,1.069207448757033],[3.376351802383213,1.144074308298715],[3.41259073966594,1.12380712265995],[3.501470832069849,1.2962400246516605],[3.36659144305249,1.065010880086684],[3.318993284523718,1.094825520240593],[3.3714646558927948,1.1924344162129297],[3.5333087112005552,0.9739792912076985],[3.30037569843134,1.0360791111072847],[3.3103594858229752,1.0558080466535569],[3.484494717507086,1.0205887422331847],[3.334847939258521,0.8594253788903017],[3.5500827438815286,0.9350219665204881],[3.312213582188513,0.7922319290404294],[3.4423825104296624,1.20709381643947],[3.611727446993013,1.350719560138694],[3.41449428409183,1.1910222211759514],[3.3281847152154262,1.122927132143549],[3.4916075973164906,1.0287666079164905],[3.36130918639955,1.1544604136579335],[3.4180854422338363,1.074773994375837],[3.411501362625678,1.2729197269828656]],[[3.850016636901217,0.20916118616355767],[4.166126354477148,0.22107138405426846],[4.064217441653495,0.15139687049625755],[4.098166761930192,0.3910011631418975],[4.083531047344864,0.22088744102007105],[3.989747496702064,-0.0006087884407075805],[4.1301386762825905,0.2853054311103427],[4.024006242342273,0.09059690896507427],[4.143796854274409,0.306627173588321],[4.292084949476922,0.2412912992945317],[4.178816988681023,0.2593033535856343],[3.9870918406806144,0.29809183379093884],[3.9436903471025517,0.21306392116197304],[4.410001442933577,0.11427103755900263],[4.116995458675864,0.28038021355668896],[4.1661287662521715,0.009443211641018023],[4.004859305873645,0.18898153709224066],[4.101169751860737,0.3158324882763769],[3.987469750948711,0.09932790545782637],[4.247324394704548,0.12051139724212596],[4.121369819390537,0.26121100706309963],[4.056600697362083,0.3557556266724874],[4.152756878434321,0.06109957250995762],[4.083892095714433,0.1059968249970156]],[[3.288162226416393,-1.101741816821943],[3.3552802793613097,-1.4420904025602326],[3.410710531822513,-1.340069875325224],[3.136630925503863,-1.4549943704822577],[3.3829854308223344,-1.3425715772202658],[3.363178816062021,-1.3691064060842095],[3.320418919924372,-1.2685585297084643],[3.324665816535381,-1.3255099900006504],[3.3839224412682145,-1.2788097472779711],[3.3920618091049755,-1.1994683898242806],[3.4974724590130255,-1.1568516958724733],[3.318330721336423,-1.3219086237198874],[3.356512419961468,-1.35547706832459],[3.3366956110999446,-0.9952838462180382],[3.3691373370871838,-1.290952624992745],[3.2015727348646945,-1.262372449777079],[3.255895599768523,-1.4450393786421247],[3.162372540126493,-1.3003884625873898],[3.1645001582078294,-1.2603614285408333],[3.1981658740464542,-1.3457910471287762],[3.0606673942003098,-1.4177361471430676],[3.253532083309669,-1.3505238164253182],[3.3848387534788866,-1.2424233181333189],[3.2822891166777133,-1.331968987188861]]],"centres":[[3.4,1.1],[4.1,0.2],[3.3,-1.3]],"control":[0.0,0.0],"mean":[3.6,0.0],"themes":{"light":{"ink":"#333333","muted":"#6E7880","rule":"#D0D5D9","accent":"#0072B2","proposed":"#0072B2","control":"#009E73","reference":"#6E7880","margin":"#E69F00","population_a":"#0072B2","population_b":"#009E73","population_c":"#E69F00","uncertainty":"#CC79A7","observed":"#0072B2","held_out":"#E69F00"},"dark":{"ink":"#C9D1D9","muted":"#8B949E","rule":"#3D444D","accent":"#56B4E9","proposed":"#56B4E9","control":"#009E73","reference":"#8B949E","margin":"#E69F00","population_a":"#56B4E9","population_b":"#009E73","population_c":"#E69F00","uncertainty":"#CC79A7","observed":"#56B4E9","held_out":"#E69F00"}}}</script>
+<script>
+  "use strict";
+  const data = JSON.parse(document.getElementById("illustration-data").textContent);
+  const svg = document.getElementById("plot");
+  const slider = document.getElementById("position");
+  const play = document.getElementById("play");
+  const explanation = document.getElementById("explanation");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
+  let dark = themePreference.matches;
+  let progress = 0;
+  let animation = null;
+  let colors;
+  const point = ([x, y]) => [50 + (x + 0.6) / 5.4 * 570, 410 - (y + 1.85) / 3.75 * 390];
+  function element(tag, attributes, parent = svg) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+    parent.appendChild(el);
+    return el;
+  }
+  function text(label, x, y, attributes = {}) {
+    const el = element("text", { x, y, fill: colors.ink, "font-size": 14, ...attributes });
+    el.textContent = label;
+  }
+  function line(start, end, color, dashed = false) {
+    const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+    if (length < 15) return;
+    const dx = (end[0] - start[0]) / length, dy = (end[1] - start[1]) / length;
+    element("line", {
+      x1: start[0] + 8 * dx, y1: start[1] + 8 * dy,
+      x2: end[0] - 8 * dx, y2: end[1] - 8 * dy,
+      stroke: color, "stroke-width": 2, "stroke-dasharray": dashed ? "6 5" : "none",
+      "marker-end": `url(#arrow-${color.slice(1)})`
+    });
+  }
+  function draw() {
+    // The input clouds are immutable; only arrow origins depend on progress.
+    svg.querySelectorAll(":scope > :not(title):not(desc)").forEach(el => el.remove());
+    const palette = [colors.muted, colors.population_a, colors.population_b, colors.population_c];
+    const defs = element("defs", {});
+    for (const color of [...palette.slice(1), colors.ink]) {
+      const marker = element("marker", { id: `arrow-${color.slice(1)}`, viewBox: "0 0 6 6", refX: 5, refY: 3, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
+      element("path", { d: "M 0 0 L 6 3 L 0 6 Z", fill: color }, marker);
+    }
+    element("path", { d: "M 50 20 V 410 H 620", fill: "none", stroke: colors.rule });
+    text("Expression coordinate 1", 335, 440, { "text-anchor": "middle" });
+    text("Expression coordinate 2", 16, 215, { transform: "rotate(-90 16 215)", "text-anchor": "middle" });
+    data.clouds.forEach((cloud, i) => cloud.forEach(value => {
+      const [cx, cy] = point(value);
+      element("circle", { cx, cy, r: 2.7, fill: palette[i], opacity: 0.32 });
+    }));
+    const reference = point(data.mean.map((v, i) => (1 - progress) * data.control[i] + progress * v));
+    data.centres.forEach((centre, i) => {
+      const target = point(centre);
+      line(reference, target, palette[i + 1]);
+      element("circle", { cx: target[0], cy: target[1], r: 5, fill: palette[i + 1], stroke: colors.ink, "stroke-width": 0.7 });
+      text("ABC"[i], target[0] + 15, target[1] - 8, { fill: palette[i + 1], "font-weight": "bold" });
+    });
+    const control = point(data.control), mean = point(data.mean);
+    line(reference, mean, colors.ink, true);
+    element("circle", { cx: control[0], cy: control[1], r: 5, fill: "none", stroke: colors.muted, "stroke-width": 1.5 });
+    text("Control cells", control[0], control[1] + 28, { fill: colors.muted, "text-anchor": "middle" });
+    element("path", { d: `M ${mean[0]} ${mean[1]-7} l 7 7 l -7 7 l -7 -7 Z`, fill: colors.ink });
+    element("circle", { cx: reference[0], cy: reference[1], r: 9, fill: "none", stroke: colors.ink, "stroke-width": 1.3 });
+    slider.value = Math.round(progress * 100);
+    const state = progress === 0 ? "control" : progress === 1 ? "perturbed" : "moving";
+    const copy = {
+      control: "Relative to the control mean, the three responses share a large shift. The diamond marks the mean across perturbations.",
+      moving: "Only the reference is moving. Every cell and population mean stays fixed; the arrows describe differences from the current reference.",
+      perturbed: "Relative to the mean across perturbations, the arrows reveal differences between interventions. A constant predictor at the diamond has zero displacement from this reference."
+    };
+    // Announce stages rather than every animation frame.
+    if (explanation.dataset.state !== state) {
+      explanation.dataset.state = state;
+      explanation.textContent = copy[state];
+    }
+    slider.setAttribute("aria-valuetext", state === "control" ? "Control mean" : state === "perturbed" ? "Mean across perturbations" : `${Math.round(progress * 100)} percent from the control mean to the mean across perturbations`);
+    document.getElementById("control").setAttribute("aria-pressed", progress === 0);
+    document.getElementById("perturbed").setAttribute("aria-pressed", progress === 1);
+  }
+  function pause() {
+    if (animation !== null) cancelAnimationFrame(animation);
+    animation = null;
+    play.textContent = progress === 1 ? "Replay" : "Play";
+  }
+  function select(value) { pause(); progress = value; draw(); play.textContent = value === 1 ? "Replay" : "Play"; }
+  function applyTheme() {
+    colors = data.themes[dark ? "dark" : "light"];
+    const root = document.documentElement;
+    root.style.colorScheme = dark ? "dark" : "light";
+    root.style.setProperty("--background", dark ? "#0d1117" : "#ffffff");
+    for (const key of ["ink", "rule", "accent"]) root.style.setProperty(`--${key}`, colors[key]);
+    document.querySelectorAll("[data-color]").forEach(el => el.style.background = colors[el.dataset.color]);
+    document.getElementById("theme").textContent = dark ? "Light theme" : "Dark theme";
+    draw();
+  }
+  play.addEventListener("click", () => {
+    if (animation !== null) { pause(); return; }
+    if (reducedMotion.matches) { select(progress === 1 ? 0 : 1); return; }
+    if (progress === 1) progress = 0;
+    const start = performance.now() - progress * 4000;
+    play.textContent = "Pause";
+    function frame(now) {
+      progress = Math.min(1, (now - start) / 4000);
+      draw();
+      if (progress < 1) animation = requestAnimationFrame(frame);
+      else pause();
+    }
+    animation = requestAnimationFrame(frame);
+  });
+  document.getElementById("control").addEventListener("click", () => select(0));
+  document.getElementById("perturbed").addEventListener("click", () => select(1));
+  document.getElementById("theme").addEventListener("click", () => { dark = !dark; applyTheme(); });
+  slider.addEventListener("input", () => select(Number(slider.value) / 100));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+  reducedMotion.addEventListener("change", () => pause());
+  applyTheme();
+</script>
+</html>
